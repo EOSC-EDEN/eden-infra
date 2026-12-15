@@ -40,6 +40,10 @@ SSH: laptop --> jump@62.3.175.206 --> ubuntu@192.168.0.x
 | Harvester | `harvester` | `192.168.0.81`  | 8000 | `eden-harvester.vm.fedcloud.eu` |
 | MES       | `mes`      | `192.168.0.103` | 8000 | `eden-mes.vm.fedcloud.eu`      |
 
+| Redirect            | Target                         | Site file                                          |
+| ------------------- | ------------------------------ | -------------------------------------------------- |
+| `cpp.fd-dev.csc.fi` | `https://eosc-eden.github.io/wp1-cpp-visualization/` | [`cpp-redirect.conf`](../nginx/cpp-redirect.conf) |
+
 ## People
 
 | Role                                 | Who                     |
@@ -189,7 +193,18 @@ curl -I http://eden-ffis.vm.fedcloud.eu/         # 301 to https
 curl -s https://eden-ffis.vm.fedcloud.eu/health
 ```
 
-### B5. Removing a service
+### B5. Redirects
+
+A redirect has a site file with `return 301` and a certificate, and no
+service VM. Install it with B2 to B4, and expect a 301 from both `curl`
+commands.
+
+`cpp.fd-dev.csc.fi` is in the CSC zone `fd-dev.csc.fi`, not in nsupdate. The
+zone owner points the name at `62.3.175.206` before the certificate step.
+The old target is the Pouta VM `128.214.255.184`, which can be shut down
+after the redirect works.
+
+### B6. Removing a service
 
 ```bash
 sudo rm /etc/nginx/sites-enabled/<service> /etc/nginx/sites-available/<service>

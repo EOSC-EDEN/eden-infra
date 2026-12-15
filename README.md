@@ -18,6 +18,7 @@ service VMs.
 | `docs/entry-vm.md`         | Entry VM runbook                |
 | `docs/project-domain.md`   | Project domain plan             |
 | `nginx/entry-default.conf` | Catch-all nginx site            |
+| `nginx/cpp-redirect.conf`  | Redirect for `cpp.fd-dev.csc.fi` |
 
 Every service keeps its own deployment files (Dockerfile, compose file, nginx
 site file) in its own repository, for example
